@@ -1,0 +1,88 @@
+# ======================
+# API Configuration
+# ======================
+api:
+  provider: "openai"  # or "anthropic"
+  api_key: "${OPENAI_API_KEY}"  # Load from env var
+  model: "gpt-4o"  # or "claude-3-5-sonnet-20241022"
+  temperature: 0.8
+  max_tokens: 500
+
+# ======================
+# Model Configuration
+# ======================
+model:
+  # Stable Diffusion
+  sd_model_id: "stabilityai/stable-diffusion-xl-base-1.0"
+
+  # ControlNet
+  controlnet_model_id: "diffusers/controlnet-canny-sdxl-1.0"
+  controlnet_type: "canny"  # canny, depth, pose, scribble
+
+  # LoRA (set to null if not use)
+  lora_weights_path: null
+  lora_scale: 0.8
+
+# ======================
+# Asset Paths
+# ======================
+assets:
+  # LoRA weight files
+  lora_dir: "assets/lora_weights"
+
+  # ControlNet reference images
+  controlnet_ref_dir: "assets/controlnet_ref"
+
+# ======================
+# Generation Parameters
+# ======================
+generation:
+  # Target dataset size
+  target_count: 1000
+
+  # Image dimensions
+  width: 1024
+  height: 768
+
+  # Batch processing
+  batch_size: 4
+
+  # Generation steps
+  num_inference_steps: 30
+
+  # Guidance scale
+  guidance_scale: 7.5
+
+  # Negative prompt (common unwanted elements)
+  negative_prompt: "blurry, low quality, distorted, watermark, text"
+
+# ======================
+# Output Configuration
+# ======================
+output:
+  images_dir: "output/images"
+  metadata_dir: "output/metadata"
+  metadata_format: "json"  # json or csv
+
+  # Filename pattern
+  filename_pattern: "lowalt_{index:06d}_{timestamp}"
+
+  # Save metadata for each image
+  save_metadata: true
+
+# ======================
+# Logging
+# ======================
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "generation.log"
+
+# ======================
+# Post-Processing (Optional)
+# ======================
+post_processing:
+  enable: true
+  auto_enhance: false  # Apply AI enhancement
+  augmentation: true
+  augmentation_count: 2  # Number of augmented variants per image

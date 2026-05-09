@@ -1,0 +1,62 @@
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# ============================================
+# IDE
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ============================================
+# Environment & Config
+# ============================================
+.env                    # 敏感配置（包含 API Key）
+.env.local
+*.local.yaml
+configs/local.yaml
+
+# ============================================
+# Output & Logs (不需要提交到 Git)
+# ============================================
+output/
+logs/
+*.log
+
+# 模型缓存（Hugging Face）
+models/
+.cache/

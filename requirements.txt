@@ -1,0 +1,31 @@
+# Core Framework
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Hugging Face Diffusers Ecosystem
+diffusers>=0.25.0
+transformers>=4.36.0
+accelerate>=0.25.0
+peft>=0.8.0
+safetensors>=0.4.0
+
+# Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# LLM API Clients
+openai>=1.10.0
+anthropic>=0.18.0
+
+# Configuration & Utilities
+pyyaml>=6.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+
+# Memory Optimization (optional, for CUDA)
+xformers>=0.0.23
+
+# Additional Utilities
+requests>=2.31.0
+huggingface_hub>=0.20.0
